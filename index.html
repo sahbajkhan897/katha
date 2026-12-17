@@ -7,159 +7,138 @@
 <title>KATHA - AI Story Studio</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#f5f6ff;font-family:Arial,sans-serif}
-header{padding:20px;background:#111a30;border-bottom:1px solid #26324b;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:#a78bfa}
-.tag{font-size:11px;color:#aab3ca;margin-top:4px}
-.owner{font-size:11px;background:#24314d;padding:8px 12px;border-radius:20px}
-main{max-width:850px;margin:auto;padding:22px 16px}
-.hero{text-align:center;padding:25px 5px}
-.hero h1{font-size:32px;margin:0 0 10px}
-.hero h1 span{color:#a78bfa}
-.hero p{color:#aab3ca;font-size:14px;line-height:1.6}
-.card{background:#141e34;border:1px solid #293653;border-radius:18px;padding:18px;margin:16px 0}
-h2{font-size:18px;margin:0 0 15px}
-label{display:block;font-size:13px;color:#c8cee0;margin:14px 0 7px}
-textarea,select,input{width:100%;background:#0c1428;border:1px solid #354361;color:white;padding:13px;border-radius:10px;font-size:14px;outline:none}
-textarea{min-height:120px;resize:vertical}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{border:0;border-radius:11px;padding:14px 16px;font-weight:bold;font-size:14px;cursor:pointer}
-.primary{background:linear-gradient(100deg,#8b5cf6,#6366f1);color:white;width:100%;margin-top:18px}
-.secondary{background:#263653;color:#fff}
-button:active{transform:scale(.98)}
-.note{font-size:12px;color:#9ba8c4;line-height:1.6}
-.result{white-space:pre-wrap;line-height:1.8;color:#e5e7f5;font-size:14px}
-footer{text-align:center;padding:25px;color:#8490aa;font-size:12px}
-@media(max-width:480px){.hero h1{font-size:27px}.grid{grid-template-columns:1fr}}
+body{margin:0;background:#090d18;color:#fff;font-family:Arial,sans-serif;padding:20px}
+.container{max-width:750px;margin:auto}
+header{text-align:center;padding:22px 10px}
+.logo{font-size:38px;font-weight:900;letter-spacing:7px;color:#a78bfa}
+header p{color:#aab2c5}
+.card{background:#151c2d;border:1px solid #303a52;border-radius:15px;padding:20px;margin:15px 0}
+label{display:block;margin:15px 0 7px;color:#d9dff0}
+textarea,select{width:100%;padding:13px;border-radius:9px;border:1px solid #45516d;background:#0b1220;color:white;font-size:15px}
+textarea{min-height:130px;resize:vertical}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#7c3aed,#2563eb);color:white;font-size:17px;font-weight:bold;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stat{background:#0b1220;padding:15px 5px;border-radius:10px}
+.stat strong{display:block;font-size:25px;color:#a78bfa}
+.stat span{font-size:12px;color:#aab2c5}
+#result{display:none;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+.small{font-size:12px;color:#9ba7bd}
 </style>
 </head>
 <body>
+<div class="container">
 <header>
- <div>
-  <div class="logo">KATHA</div>
-  <div class="tag">AI STORY TO VIDEO STUDIO</div>
- </div>
- <div class="owner">OWNER • FREE</div>
+<div class="logo">KATHA</div>
+<h2>AI STORY TO VIDEO STUDIO</h2>
+<p>अपनी कहानी को वीडियो प्रोजेक्ट में बदलें</p>
 </header>
 
-<main>
- <section class="hero">
-  <h1>तुम्हारी कहानी, <span>तुम्हारी फिल्म</span></h1>
-  <p>अपनी कल्पना को एक शानदार कहानी और वीडियो प्रोजेक्ट में बदलो।</p>
- </section>
+<div class="card">
+<h3>अपनी कहानी लिखें</h3>
+<label>Story / Topic</label>
+<textarea id="story" placeholder="यहाँ अपनी कहानी लिखें..."></textarea>
 
- <section class="card">
-  <h2>🎬 नया वीडियो प्रोजेक्ट</h2>
-  <label>अपनी कहानी या टॉपिक लिखो</label>
-  <textarea id="story" placeholder="उदाहरण: एक लड़का रात में पुराने आईने में अपना दूसरा चेहरा देखता है..."></textarea>
+<label>Animation Style</label>
+<select id="style">
+<option>3D Cinematic Animation</option>
+<option>2D Cartoon Animation</option>
+<option>Dark Mystery Documentary</option>
+<option>Realistic Cinematic</option>
+</select>
 
-  <div class="grid">
-   <div>
-    <label>Animation Style</label>
-    <select id="style">
-     <option>3D Cinematic Animation</option>
-     <option>2D Cartoon Animation</option>
-     <option>Dark Mystery Documentary</option>
-     <option>Realistic Cinematic</option>
-    </select>
-   </div>
-   <div>
-    <label>वीडियो की अवधि</label>
-    <select id="duration">
-     <option>30 सेकंड</option>
-     <option>45 सेकंड</option>
-     <option>60 सेकंड</option>
-    </select>
-   </div>
-  </div>
+<label>वीडियो की लंबाई</label>
+<select id="duration" onchange="updatePlan()">
+<option value="30">30 Seconds</option>
+<option value="45">45 Seconds</option>
+<option value="60">60 Seconds</option>
+</select>
 
-  <label>वीडियो फॉर्मेट</label>
-  <select id="format">
-   <option>9:16 YouTube Shorts</option>
-   <option>16:9 YouTube Video</option>
-   <option>1:1 Square Video</option>
-  </select>
+<label>वीडियो फॉर्मेट</label>
+<select id="format">
+<option>9:16 YouTube Shorts</option>
+<option>16:9 Landscape</option>
+<option>1:1 Square</option>
+</select>
 
-  <label>भाषा</label>
-  <select id="language">
-   <option>हिंदी</option>
-   <option>Hinglish</option>
-   <option>English</option>
-  </select>
+<label>भाषा</label>
+<select id="language">
+<option>हिंदी</option>
+<option>Hinglish</option>
+<option>English</option>
+</select>
 
-  <button class="primary" onclick="generate()">✨ कहानी का प्रोजेक्ट तैयार करो</button>
-  <p class="note">अभी यह शुरुआती डेमो है। असली AI जनरेशन और वीडियो एक्सपोर्ट की सुविधा बाद में जोड़ी जाएगी।</p>
- </section>
+<h3>आपका वीडियो प्लान</h3>
+<div class="stats">
+<div class="stat"><strong id="scenes">10</strong><span>Scenes</span></div>
+<div class="stat"><strong id="images">10</strong><span>Images</span></div>
+<div class="stat"><strong id="clips">5</strong><span>Suggested Clips</span></div>
+</div>
+<p class="small">हर सीन लगभग 3 सेकंड का होगा। क्लिप की संख्या सुझाव है।</p>
+<button onclick="generate()">Create Story Project</button>
+</div>
 
- <section class="card" id="output" style="display:none">
-  <h2>📖 तुम्हारा प्रोजेक्ट</h2>
-  <div class="result" id="result"></div>
-  <button class="secondary" onclick="copyResult()">कॉपी करो</button>
- </section>
+<div class="card" id="resultCard" style="display:none">
+<h3>आपका KATHA प्रोजेक्ट</h3>
+<div id="result"></div>
+<button onclick="copyResult()">Copy Project Details</button>
+</div>
 
- <section class="card">
-  <h2>🛠️ KATHA Studio</h2>
-  <p class="note">आगे आने वाले फीचर्स:</p>
-  <p>🎙️ हिंदी AI Voiceover</p>
-  <p>🖼️ AI Image Generation</p>
-  <p>🎥 AI Video Generation</p>
-  <p>💬 Animated Hindi Subtitles</p>
-  <p>✂️ Video Editing और Export</p>
- </section>
-</main>
-
-<footer>KATHA © 2026 • Create Your Own Story</footer>
+<div class="card">
+<h3>आगे आने वाले फीचर्स</h3>
+<p>🎙️ Hindi AI Voiceover</p>
+<p>🎨 AI Image Generation</p>
+<p>🎬 AI Video Generation</p>
+<p>💬 Animated Hindi Subtitles</p>
+<p>🎵 Background Music & Sound Effects</p>
+<p>✂️ Automatic Video Editing</p>
+<p class="small">ये फीचर्स अभी इस डेमो में सक्रिय नहीं हैं। इनके लिए AI सेवाओं का कनेक्शन करना होगा।</p>
+</div>
+<p class="small" style="text-align:center">KATHA © 2026 | AI Story Studio</p>
+</div>
 
 <script>
+function getPlan(){
+const d=Number(document.getElementById('duration').value);
+return {scenes:d/3,images:d/3,clips:d===30?5:d===45?7:10};
+}
+function updatePlan(){
+const p=getPlan();
+document.getElementById('scenes').textContent=p.scenes;
+document.getElementById('images').textContent=p.images;
+document.getElementById('clips').textContent=p.clips;
+}
 function generate(){
- const story=document.getElementById('story').value.trim();
- if(!story){alert('पहले अपनी कहानी या टॉपिक लिखो।');return;}
- const style=document.getElementById('style').value;
- const duration=document.getElementById('duration').value;
- const format=document.getElementById('format').value;
- const language=document.getElementById('language').value;
- const result=
-`KATHA - STORY PROJECT
-
-कहानी:
-${story}
-
-Animation Style:
-${style}
-
-Duration:
-${duration}
-
-Format:
-${format}
-
-Language:
-${language}
-
-PROJECT STATUS:
-प्रोजेक्ट तैयार है।
-
-अगला चरण:
-1. कहानी की स्क्रिप्ट
-2. Scene-by-scene विभाजन
-3. Character consistency
-4. Voiceover
-5. Images और Video
-6. Subtitles और Editing
-
-नोट: यह अभी प्रोजेक्ट का डेमो है। AI वीडियो अभी जनरेट नहीं हुआ है।`;
- document.getElementById('result').textContent=result;
- document.getElementById('output').style.display='block';
- document.getElementById('output').scrollIntoView({behavior:'smooth'});
+const story=document.getElementById('story').value.trim();
+if(!story){alert('पहले अपनी कहानी लिखें।');return;}
+const p=getPlan();
+let output='KATHA - STORY PROJECT\n\n';
+output+='कहानी:\n'+story+'\n\n';
+output+='Animation Style: '+document.getElementById('style').value+'\n';
+output+='Duration: '+document.getElementById('duration').value+' सेकंड\n';
+output+='Format: '+document.getElementById('format').value+'\n';
+output+='Language: '+document.getElementById('language').value+'\n\n';
+output+='VIDEO PLAN\n';
+output+='कुल सीन: '+p.scenes+'\n';
+output+='कुल इमेज: '+p.images+'\n';
+output+='सुझाए गए AI वीडियो क्लिप: '+p.clips+'\n';
+output+='हर सीन: लगभग 3 सेकंड\n\n';
+output+='CHARACTER CONSISTENCY:\n';
+output+='हर सीन में रेफरेंस कैरेक्टर का चेहरा, कपड़े, हेयरस्टाइल और बॉडी प्रपोर्शन एक जैसे रखें।\n\n';
+output+='SCENE TIMELINE:\n';
+for(let i=1;i<=p.scenes;i++){
+output+='Scene '+i+': '+((i-1)*3)+'s - '+(i*3)+'s | Image '+i+'\n';
+}
+output+='\nPROJECT STATUS: प्लान तैयार है।\n';
+output+='नोट: यह अभी प्रोजेक्ट प्लान है। AI इमेज, आवाज और वीडियो अभी जनरेट नहीं हुए हैं।';
+document.getElementById('result').textContent=output;
+document.getElementById('resultCard').style.display='block';
 }
 function copyResult(){
- const text=document.getElementById('result').textContent;
- if(navigator.clipboard){
-  navigator.clipboard.writeText(text).then(()=>alert('प्रोजेक्ट कॉपी हो गया!'));
- }else{
-  alert('टेक्स्ट को दबाकर कॉपी करें।');
- }
+const text=document.getElementById('result').textContent;
+if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Project details copied!')).catch(()=>alert('Copy नहीं हो पाया।'));}
+else{alert('आप टेक्स्ट को दबाकर कॉपी कर सकते हैं।');}
 }
+updatePlan();
 </script>
 </body>
 </html>
